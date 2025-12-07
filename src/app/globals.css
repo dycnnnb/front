@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'SmileySans';
+    src: url('/fonts/SmileySans-Oblique.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SmileySans';
+    src: url('/fonts/SmileySans-Oblique.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'FoxiTi';
+    src: url('/fonts/YanshiFoxiTi.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'FoxiTi';
+    src: url('/fonts/YanshiFoxiTi.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Prevent synthetic bold/italic which causes blurriness */
+.font-smiley, .font-foxi {
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: normal !important; /* Ensure we use the available weight */
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Page Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.delay-100 { animation-delay: 100ms; opacity: 0; animation-fill-mode: forwards; }
+.delay-200 { animation-delay: 200ms; opacity: 0; animation-fill-mode: forwards; }
+.delay-300 { animation-delay: 300ms; opacity: 0; animation-fill-mode: forwards; }
+.delay-500 { animation-delay: 500ms; opacity: 0; animation-fill-mode: forwards; }
+
+/* Custom Utility for "Like" effect */
+@keyframes like-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.animate-like {
+  animation: like-pop 0.3s ease-in-out;
+}
+
+@layer base {
+  /* Default text styles */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-titlecolor;
+  }
+  p {
+    @apply text-paracolor;
+  }
+  a {
+    @apply text-linkcolor transition-colors duration-300;
+  }
+  
+  body {
+    @apply text-paracolor antialiased;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-gray-100 bg-gray-50 text-base text-gray-800 placeholder-gray-400 focus:border-brcolor/50 focus:bg-white focus:ring-4 focus:ring-brcolor/10 outline-none transition-all duration-300;
+  }
+  
+  /* Text shadow utility for overlay text */
+  .text-shadow-hero {
+    @apply drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)];
+  }
+}
