@@ -25,13 +25,13 @@ const testimonials = [
     name: "王老师",
     role: "非遗传承人",
     content: "作为一名非遗传承人，很高兴看到这么多年轻人通过这个平台关注和喜爱剪纸艺术，这是文化的传承。",
-    image: "/images/窗花_75.jpg",
+    image: "/images/窗花_75.webp",
   },
 ];
 
 export function TestimonialSection() {
   return (
-    <section className="py-20 bg-sectionbg/80 backdrop-blur-sm">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <div className="flex justify-center mb-4">
@@ -47,8 +47,8 @@ export function TestimonialSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in animation-delay-400">
           {testimonials.map((item) => (
-            <div key={item.id} className="bg-white/80 backdrop-blur-sm rounded-xl p-8 shadow-lg text-center relative hover:-translate-y-2 transition-transform duration-300 border border-white/20">
-              <Link href="/community" className="block w-20 h-20 mx-auto rounded-full overflow-hidden mb-6 border-4 border-sectionbg hover:scale-110 transition-transform duration-300 cursor-pointer">
+            <div key={item.id} className="glass-card rounded-xl p-8 shadow-lg text-center relative hover:-translate-y-2 transition-transform duration-300">
+              <Link href="/community" className="block w-20 h-20 mx-auto rounded-full overflow-hidden mb-6 border-4 border-white/40 hover:scale-110 transition-transform duration-300 cursor-pointer">
                 <Image
                   src={item.image}
                   alt={item.name}

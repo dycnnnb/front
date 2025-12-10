@@ -45,7 +45,7 @@ const projects = [
 
 export function ProjectSection() {
   return (
-    <section className="py-20 bg-white/80 backdrop-blur-sm">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <div className="flex justify-center mb-4">

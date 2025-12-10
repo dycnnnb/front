@@ -9,9 +9,11 @@ import { useAuth } from "@/context/AuthContext";
 import { usePathname } from "next/navigation";
 
 import { Avatar } from "@/components/Avatar";
+import { FloatingSearch } from "@/components/FloatingSearch";
 
 const navItems = [
   { name: "首页", href: "/" },
+  { name: "作品浏览", href: "/gallery" },
   { name: "关于我们", href: "/about" },
   { name: "页面", href: "/pages" },
   { name: "社区", href: "/community" },
@@ -23,6 +25,7 @@ const navItems = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
   const { user, logout } = useAuth();
   const pathname = usePathname();
 
@@ -39,10 +42,18 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isHome = pathname === "/";
+  // Always use dark text since background is light gradient
+  const textColor = "text-titlecolor";
+  const hoverColor = "hover:text-brcolor";
+
   return (
     <header
       className={cn(
-        "fixed w-full top-0 left-0 z-50 transition-all duration-300 bg-white shadow-md py-2"
+        "fixed w-full top-0 left-0 z-50 transition-all duration-500",
+        isSticky 
+          ? "glass border-b border-white/40 py-2" 
+          : "glass border-b border-white/10 py-4"
       )}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
@@ -51,12 +62,12 @@ export function Navbar() {
           <Image
             src="/images/logo-02.png"
             alt="Logo"
-            width={120}
-            height={50}
-            className="h-auto w-[120px]"
+            width={60}
+            height={25}
+            className="h-auto w-[60px]"
             priority
           />
-          <span className="text-3xl font-bold font-smiley text-brcolor tracking-wider hidden sm:block">
+          <span className={cn("text-3xl font-bold font-smiley tracking-wider hidden sm:block text-brcolor")}>
             窗花集
           </span>
         </Link>
@@ -69,7 +80,7 @@ export function Navbar() {
               href={item.href}
               className={cn(
                 "font-barlow font-medium text-lg transition-colors uppercase",
-                pathname === item.href ? "text-brcolor" : "text-titlecolor hover:text-brcolor"
+                pathname === item.href ? "text-brcolor" : cn(textColor, hoverColor)
               )}
             >
               {item.name}
@@ -87,13 +98,28 @@ export function Navbar() {
 
         {/* Desktop Auth & Search */}
         <div className="hidden md:flex items-center gap-4">
-          <Link href="/search" className="text-titlecolor hover:text-brcolor transition-colors" title="搜索">
-             <Search size={20} />
-          </Link>
+          <div 
+            className="relative py-2"
+            onMouseEnter={() => setShowSearch(true)}
+            onMouseLeave={() => setShowSearch(false)}
+          >
+            <button 
+              className={cn("transition-colors flex items-center", textColor, hoverColor)} 
+              title="搜索"
+            >
+               <Search size={20} />
+            </button>
+            {showSearch && (
+              <FloatingSearch 
+                onClose={() => setShowSearch(false)} 
+                className="pt-4"
+              />
+            )}
+          </div>
 
           {user ? (
             <div className="flex items-center gap-4">
-              <Link href="/profile" className="flex items-center gap-2 text-titlecolor hover:text-brcolor transition-colors">
+              <Link href="/profile" className={cn("flex items-center gap-2 transition-colors", textColor, hoverColor)}>
                 <Avatar 
                   src={user.avatar} 
                   alt={user.name} 
@@ -114,13 +140,23 @@ export function Navbar() {
             <div className="flex items-center gap-3">
               <Link 
                 href="/login" 
-                className="px-4 py-2 text-brcolor border border-brcolor rounded-full hover:bg-brcolor hover:text-white transition-all duration-300 font-medium"
+                className={cn(
+                  "px-4 py-2 rounded-full border transition-all duration-300 font-medium",
+                  isSticky || !isHome 
+                    ? "text-brcolor border-brcolor hover:bg-brcolor hover:text-white" 
+                    : "text-white border-white hover:bg-white hover:text-brcolor"
+                )}
               >
                 登录
               </Link>
               <Link 
                 href="/register" 
-                className="px-4 py-2 bg-brcolor text-white rounded-full hover:bg-white hover:text-brcolor border border-transparent hover:border-brcolor transition-all duration-300 font-medium"
+                className={cn(
+                  "px-4 py-2 rounded-full border border-transparent transition-all duration-300 font-medium",
+                  isSticky || !isHome
+                    ? "bg-brcolor text-white hover:bg-white hover:text-brcolor hover:border-brcolor"
+                    : "bg-white text-brcolor hover:bg-brcolor hover:text-white"
+                )}
               >
                 注册
               </Link>
@@ -130,7 +166,7 @@ export function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-titlecolor"
+          className={cn(textColor, "md:hidden")}
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={28} /> : <Menu size={28} />}
@@ -139,22 +175,26 @@ export function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4 px-4 flex flex-col space-y-4 border-t animate-fade-in">
-          {navItems.map((item) => (
+        <div className="md:hidden absolute top-full left-0 w-full bg-white/80 backdrop-blur-xl shadow-premium py-4 px-4 flex flex-col space-y-4 border-t border-white/40">
+          {navItems.map((item, index) => (
             <Link
               key={item.name}
               href={item.href}
               className={cn(
-                "font-barlow font-medium text-lg block transition-colors",
+                "font-barlow font-medium text-lg block transition-colors animate-fade-in opacity-0",
                 pathname === item.href ? "text-brcolor" : "text-titlecolor hover:text-brcolor"
               )}
+              style={{ animationDelay: `${index * 75}ms` }}
               onClick={() => setIsOpen(false)}
             >
               {item.name}
             </Link>
           ))}
           
-          <div className="pt-4 border-t border-gray-100 flex flex-col gap-3">
+          <div 
+            className="pt-4 border-t border-gray-100 flex flex-col gap-3 animate-fade-in opacity-0"
+            style={{ animationDelay: `${navItems.length * 75}ms` }}
+          >
              {user ? (
                <>
                  <Link 

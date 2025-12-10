@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <div className="pt-20">
-      <div className="py-16 mb-10 bg-sectionbg/50 backdrop-blur-sm">
+      <div className="py-16 mb-10">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-smiley font-bold text-titlecolor mb-4">博客与动态</h1>
           <p className="text-paracolor text-lg max-w-2xl mx-auto">
@@ -24,7 +24,7 @@ export default function BlogPage() {
       
       {/* Load More Button Placeholder */}
       <div className="container mx-auto px-4 pb-20 text-center">
-        <button className="px-8 py-3 bg-white/50 backdrop-blur-sm border-2 border-brcolor text-brcolor font-medium rounded-full hover:bg-brcolor hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1">
+        <button className="px-8 py-3 glass-card text-brcolor font-medium rounded-full hover:bg-brcolor hover:text-white transition-all duration-300">
           加载更多文章
         </button>
       </div>

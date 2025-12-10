@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Edit, MapPin, Link as LinkIcon, Calendar, Grid, Heart, Settings, LogOut } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import LiquidGlass from "@/components/LiquidGlass";
 
 export function ProfileContent() {
   const { user, logout } = useAuth();
@@ -56,7 +57,7 @@ export function ProfileContent() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
-        <div className="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg border border-white/20 overflow-hidden">
+        <LiquidGlass cornerRadius={12} padding={0} className="rounded-xl overflow-hidden">
           <div className="p-6 md:p-8">
             <div className="flex flex-col md:flex-row gap-6 items-start">
               {/* Avatar */}
@@ -79,14 +80,14 @@ export function ProfileContent() {
                   <div className="flex gap-3">
                     <button 
                       onClick={() => router.push("/profile/edit")}
-                      className="px-5 py-2.5 border border-gray-300 rounded-lg hover:bg-white hover:border-brcolor hover:text-brcolor text-paracolor font-medium flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
+                      className="px-5 py-2.5 glass-card rounded-lg hover:bg-white/30 text-paracolor font-medium flex items-center gap-2 transition-all"
                     >
                       <Edit size={18} />
                       编辑资料
                     </button>
                     <button 
                       onClick={logout}
-                      className="px-5 py-2.5 border border-red-200 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 hover:border-red-300 font-medium flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
+                      className="px-5 py-2.5 border border-red-200 bg-red-50/50 text-red-600 rounded-lg hover:bg-red-100 hover:border-red-300 font-medium flex items-center gap-2 transition-all shadow-sm hover:shadow-md"
                     >
                       <LogOut size={18} />
                       退出
@@ -95,15 +96,15 @@ export function ProfileContent() {
                 </div>
 
                 <div className="flex flex-wrap gap-y-2 gap-x-6 text-sm text-paracolor mb-6">
-                  <div className="flex items-center gap-1.5 bg-white/50 px-3 py-1 rounded-full">
+                  <div className="flex items-center gap-1.5 glass px-3 py-1 rounded-full">
                     <MapPin size={16} className="text-brcolor" />
                     <span>中国 · 北京</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/50 px-3 py-1 rounded-full">
+                  <div className="flex items-center gap-1.5 glass px-3 py-1 rounded-full">
                     <Calendar size={16} className="text-brcolor" />
                     <span>加入于 2023-12-01</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/50 px-3 py-1 rounded-full">
+                  <div className="flex items-center gap-1.5 glass px-3 py-1 rounded-full">
                     <LinkIcon size={16} className="text-brcolor" />
                     <a href="#" className="hover:text-brcolor hover:underline transition-colors">dreamers.com/u/{user.id}</a>
                   </div>
@@ -161,15 +162,15 @@ export function ProfileContent() {
               </button>
             </div>
           </div>
-        </div>
+        </LiquidGlass>
 
         {/* Content Grid */}
         <div className="mt-8 mb-20">
           {activeTab === "works" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {works.map((work) => (
-                <div key={work.id} className="group bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                  <div className="relative aspect-square overflow-hidden bg-gray-100">
+                <LiquidGlass key={work.id} cornerRadius={12} padding={0} className="group rounded-xl overflow-hidden hover:shadow-premium transition-all duration-300">
+                  <div className="relative aspect-square overflow-hidden bg-gray-100/50">
                     <Image
                       src={work.image}
                       alt={work.title}
@@ -178,7 +179,7 @@ export function ProfileContent() {
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
                       <div className="flex gap-2">
-                        <button className="bg-white/90 p-2 rounded-full text-gray-800 hover:text-brcolor transition-colors">
+                        <button className="glass p-2 rounded-full text-gray-800 hover:text-brcolor transition-colors">
                           <Edit size={18} />
                         </button>
                       </div>
@@ -194,20 +195,22 @@ export function ProfileContent() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </LiquidGlass>
               ))}
               {/* Add New Work Card */}
-              <div className="border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center p-6 text-gray-400 hover:border-brcolor hover:text-brcolor hover:bg-blue-50/50 transition-all duration-300 cursor-pointer min-h-[300px]">
-                <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4 group-hover:bg-white">
-                  <Grid size={32} />
+              <LiquidGlass cornerRadius={12} padding={0} className="rounded-xl overflow-hidden min-h-[300px] cursor-pointer group">
+                <div className="flex flex-col items-center justify-center p-6 h-full border-2 border-dashed border-white/40 text-paracolor hover:border-brcolor hover:text-brcolor hover:bg-white/40 transition-all duration-300">
+                  <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4 group-hover:bg-white">
+                    <Grid size={32} />
+                  </div>
+                  <span className="font-medium">发布新作品</span>
                 </div>
-                <span className="font-medium">发布新作品</span>
-              </div>
+              </LiquidGlass>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {collections.map((item) => (
-                <div key={item.id} className="group bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
+                <LiquidGlass key={item.id} cornerRadius={12} padding={0} className="group rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
                   <div className="relative aspect-square overflow-hidden bg-gray-100">
                     <Image
                       src={item.image}
@@ -224,7 +227,7 @@ export function ProfileContent() {
                       <span className="ml-1">{item.likes}</span>
                     </div>
                   </div>
-                </div>
+                </LiquidGlass>
               ))}
             </div>
           )}

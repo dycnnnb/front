@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Scissors, PenTool, Users, BookOpen } from "lucide-react";
 import type { Metadata } from "next";
+import { LiquidGlass } from "@/components/LiquidGlass";
 
 export const metadata: Metadata = {
   title: "关于我们 | 窗花集 Dreamers - 传承非遗剪纸艺术",
@@ -14,7 +15,7 @@ export default function AboutPage() {
     <div className="relative min-h-screen pt-20">
       
       <div className="container mx-auto px-4 py-16 relative z-10">
-        <div className="max-w-4xl mx-auto bg-white/80 backdrop-blur-sm rounded-xl p-8 md:p-12 shadow-xl animate-fade-in border border-white/20">
+        <LiquidGlass className="max-w-4xl mx-auto rounded-xl p-8 md:p-12 animate-fade-in" cornerRadius={16}>
           <h1 className="text-4xl md:text-5xl font-foxi font-bold text-titlecolor mb-8 text-center">
             关于窗花集
           </h1>
@@ -29,18 +30,18 @@ export default function AboutPage() {
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-12 delay-300 animate-fade-in">
-              <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl shadow-sm border border-white/20 hover:shadow-md transition-shadow hover:bg-white/80">
+              <LiquidGlass className="text-center p-6 rounded-xl hover:bg-white/20 transition-all duration-300" cornerRadius={12}>
                 <div className="text-4xl font-bold text-titlecolor mb-2">2000+</div>
                 <div className="text-paracolor">珍藏作品</div>
-              </div>
-              <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl shadow-sm border border-white/20 hover:shadow-md transition-shadow hover:bg-white/80">
+              </LiquidGlass>
+              <LiquidGlass className="text-center p-6 rounded-xl hover:bg-white/20 transition-all duration-300" cornerRadius={12}>
                 <div className="text-4xl font-bold text-titlecolor mb-2">50+</div>
                 <div className="text-paracolor">入驻名家</div>
-              </div>
-              <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl shadow-sm border border-white/20 hover:shadow-md transition-shadow hover:bg-white/80">
+              </LiquidGlass>
+              <LiquidGlass className="text-center p-6 rounded-xl hover:bg-white/20 transition-all duration-300" cornerRadius={12}>
                 <div className="text-4xl font-bold text-titlecolor mb-2">10W+</div>
                 <div className="text-paracolor">社区用户</div>
-              </div>
+              </LiquidGlass>
             </div>
 
             <h2 className="text-2xl font-bold text-titlecolor mb-4 delay-500 animate-fade-in">我们的愿景</h2>
@@ -48,7 +49,7 @@ export default function AboutPage() {
               我们希望建立一个连接传统与现代、东方与西方的桥梁。通过窗花集，让更多年轻人了解并爱上这门指尖上的艺术，让中国剪纸艺术在世界舞台上绽放光彩。
             </p>
           </div>
-        </div>
+        </LiquidGlass>
       </div>
     </div>
   );

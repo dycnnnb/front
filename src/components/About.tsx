@@ -7,11 +7,12 @@ import { Scissors, PenTool, Users, BookOpen, ArrowRight } from "lucide-react";
 
 export function About() {
   return (
-    <section className="py-20 bg-white/80 backdrop-blur-sm">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col lg:flex-row items-center gap-12">
-          <div className="lg:w-1/2 animate-fade-in">
-            <div className="mb-10">
+        <div className="glass-card rounded-3xl p-8 md:p-12">
+          <div className="flex flex-col lg:flex-row items-center gap-12">
+            <div className="lg:w-1/2 animate-fade-in">
+              <div className="mb-10">
               <h2 className="text-3xl md:text-4xl font-smiley text-titlecolor mb-4">
                 剪纸，指尖上的 <span className="text-brcolor">中华艺术</span>
               </h2>
@@ -66,6 +67,7 @@ export function About() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

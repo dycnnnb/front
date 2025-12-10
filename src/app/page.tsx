@@ -1,5 +1,4 @@
 import { Hero } from "@/components/Hero";
-import { SearchSection } from "@/components/SearchSection";
 import { About } from "@/components/About";
 import { Feature } from "@/components/Feature";
 import { Cta } from "@/components/Cta";
@@ -25,7 +24,6 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <Hero />
-      <SearchSection />
       <About />
       <Feature />
       <Cta />

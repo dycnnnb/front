@@ -7,6 +7,7 @@ import { Avatar } from "@/components/Avatar";
 import { MessageSquare, Heart, Bookmark, Share2, MoreHorizontal, Image as ImageIcon, Send, UserPlus, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { initialPosts } from "@/lib/mockData";
+import { LiquidGlass } from "@/components/LiquidGlass";
 
 export function CommunityContent() {
   const [posts, setPosts] = useState(initialPosts);
@@ -84,20 +85,12 @@ export function CommunityContent() {
   };
 
   return (
-    <div className="min-h-screen pt-20 pb-10 animate-fade-in">
+    <div className="min-h-screen pt-20 pb-10 animate-fade-in relative z-10">
       {/* Community Header */}
-      <div className="relative text-white py-16 mb-8 overflow-hidden">
-        <Image 
-          src="/images/窗花_33.jpg" 
-          alt="Community Header" 
-          fill 
-          className="object-cover object-center"
-          priority
-        />
-        <div className="absolute inset-0 bg-[#052945]/80 backdrop-blur-[2px]"></div>
+      <div className="relative py-16 mb-8 overflow-hidden">
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-5xl font-foxi font-bold mb-4 animate-fade-in text-white drop-shadow-md">剪纸社区</h1>
-          <p className="text-blue-100 text-lg max-w-2xl mx-auto animate-fade-in delay-100">
+          <h1 className="text-4xl md:text-5xl font-foxi font-bold mb-4 animate-fade-in text-titlecolor drop-shadow-md">剪纸社区</h1>
+          <p className="text-paracolor text-lg max-w-2xl mx-auto animate-fade-in delay-100">
             分享你的创作，发现传统之美，连接每一位热爱剪纸的灵魂。
           </p>
         </div>
@@ -109,14 +102,14 @@ export function CommunityContent() {
           <div className="lg:col-span-2 space-y-6">
             
             {/* Publisher Box */}
-            <div className="bg-white/80 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 animate-fade-in delay-200">
+            <LiquidGlass className="p-5 rounded-xl animate-fade-in delay-200" cornerRadius={12}>
               <div className="flex gap-4">
                 <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden flex-shrink-0 border border-white shadow-sm">
                    <Image src="/images/testi_2.png" alt="User" width={40} height={40} className="object-cover" />
                 </div>
                 <div className="flex-1">
                   <textarea
-                    className="w-full p-4 rounded-xl border border-gray-200/60 bg-white/50 backdrop-blur-sm text-titlecolor placeholder-gray-400 focus:border-brcolor focus:bg-white focus:ring-4 focus:ring-brcolor/10 outline-none transition-all duration-300 resize-none text-sm min-h-[100px] shadow-inner"
+                    className="w-full p-4 rounded-xl resize-none text-sm min-h-[100px] bg-white/90 border border-gray-200 text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-brcolor/50 focus:border-transparent transition-all shadow-inner"
                     placeholder="分享你的剪纸心得..."
                     rows={3}
                     value={newPostContent}
@@ -124,7 +117,7 @@ export function CommunityContent() {
                   />
                   <div className="flex justify-between items-center mt-3">
                     <div className="flex gap-2">
-                      <button className="p-2 text-paracolor hover:bg-blue-50 hover:text-brcolor rounded-full transition-colors" title="添加图片">
+                      <button className="p-2 text-paracolor hover:bg-white/30 hover:text-brcolor rounded-full transition-colors" title="添加图片">
                         <ImageIcon size={20} />
                       </button>
                     </div>
@@ -143,11 +136,11 @@ export function CommunityContent() {
                   </div>
                 </div>
               </div>
-            </div>
+            </LiquidGlass>
 
             {/* Posts Feed */}
             {posts.map((post, index) => (
-              <div key={post.id} className="bg-white/80 backdrop-blur-sm rounded-xl shadow-sm border border-white/20 overflow-hidden animate-fade-in hover:shadow-lg transition-all duration-300 group" style={{ animationDelay: `${300 + index * 100}ms` }}>
+              <LiquidGlass key={post.id} padding="0" cornerRadius={12} className="overflow-hidden animate-fade-in hover:shadow-lg transition-all duration-300 group" style={{ animationDelay: `${300 + index * 100}ms` }}>
                 {/* Post Header */}
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -167,8 +160,8 @@ export function CommunityContent() {
                     className={cn(
                       "px-3 py-1 rounded-full text-xs font-medium border transition-colors flex items-center gap-1",
                       post.user.isFollowing 
-                        ? "bg-gray-50 text-paracolor border-gray-200" 
-                        : "bg-white text-brcolor border-brcolor hover:bg-brcolor hover:text-white"
+                        ? "bg-white/50 text-paracolor border-gray-200" 
+                        : "bg-transparent text-brcolor border-brcolor hover:bg-brcolor hover:text-white"
                     )}
                   >
                     {post.user.isFollowing ? "已关注" : <><UserPlus size={12} /> 关注</>}
@@ -191,7 +184,7 @@ export function CommunityContent() {
                 </Link>
 
                 {/* Post Actions */}
-                <div className="px-4 py-3 border-t border-gray-50 flex items-center justify-between bg-white/30">
+                <div className="px-4 py-3 border-t border-white/20 flex items-center justify-between bg-white/10">
                   <div className="flex gap-6">
                     <button 
                       onClick={() => handleLike(post.id)}
@@ -227,14 +220,14 @@ export function CommunityContent() {
                     <Share2 size={20} />
                   </button>
                 </div>
-              </div>
+              </LiquidGlass>
             ))}
           </div>
 
           {/* Right Column: Sidebar */}
           <div className="hidden lg:block space-y-6">
             {/* Trending Topics */}
-            <div className="bg-white/80 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 animate-fade-in delay-300">
+            <LiquidGlass className="p-5 rounded-xl animate-fade-in delay-300" cornerRadius={12}>
               <h3 className="font-bold text-titlecolor mb-4 flex items-center gap-2">
                 <span className="w-1 h-5 bg-brcolor rounded-full"></span>
                 热门话题
@@ -248,10 +241,10 @@ export function CommunityContent() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </LiquidGlass>
 
             {/* Recommended Users */}
-            <div className="bg-white/80 backdrop-blur-sm p-5 rounded-xl shadow-lg border border-white/20 animate-fade-in delay-500">
+            <LiquidGlass className="p-5 rounded-xl animate-fade-in delay-500" cornerRadius={12}>
               <h3 className="font-bold text-titlecolor mb-4 flex items-center gap-2">
                 <span className="w-1 h-5 bg-brcolor rounded-full"></span>
                 推荐关注
@@ -277,7 +270,7 @@ export function CommunityContent() {
                   </div>
                 ))}
               </div>
-            </div>
+            </LiquidGlass>
             
             {/* Footer Links */}
             <div className="text-xs text-paracolor flex flex-wrap gap-2 px-2 animate-fade-in delay-500">

@@ -20,14 +20,23 @@ module.exports = {
         'paracolor-light': '#949494', // +25% Lightness
         titlecolor: '#052945',
         'titlecolor-light': '#166cb3', // Same as bgcolor-light
-        linkcolor: '#333333',
-        'linkcolor-light': '#737373', // +25% Lightness
+        linkcolor: '#ef9e03',
+        'linkcolor-light': '#fcd67c', // +25% Lightness
         sectionbg: '#F1EEE8',
         'main-yellow': '#d48806',
       },
       backgroundImage: {
         'main-yellow-gradient': 'linear-gradient(to right, #f5af19, #f12711)',
         'text-yellow-gradient': 'linear-gradient(45deg, #b88746, #fdf5a6, #b88746)',
+      },
+      animation: {
+        marquee: 'marquee 25s linear infinite',
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-100%)' },
+        },
       },
       fontFamily: {
         smiley: ['SmileySans', 'sans-serif'],

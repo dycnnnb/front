@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { Mail, Lock, User, ArrowRight } from "lucide-react";
-import { WebGLBackground } from "@/components/WebGLBackground";
+import { LiquidGlass } from "@/components/LiquidGlass";
 
 export function RegisterContent() {
   const [email, setEmail] = useState("");
@@ -20,8 +20,7 @@ export function RegisterContent() {
 
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 animate-fade-in relative overflow-hidden">
-      <WebGLBackground />
-      <div className="max-w-md w-full space-y-8 bg-white/80 backdrop-blur-sm p-10 rounded-xl shadow-lg border border-white/20 relative z-10">
+      <LiquidGlass className="max-w-md w-full space-y-8 p-10 rounded-2xl relative z-10" cornerRadius={16}>
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-titlecolor font-smiley">
             创建账户
@@ -41,7 +40,7 @@ export function RegisterContent() {
                 name="name"
                 type="text"
                 required
-                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200/60 bg-white/50 backdrop-blur-sm text-titlecolor placeholder-gray-400 focus:border-brcolor focus:bg-white focus:ring-4 focus:ring-brcolor/10 outline-none transition-all duration-300 shadow-sm hover:shadow-md hover:bg-white/80"
+                className="w-full pl-12 pr-4 py-3 rounded-xl glass-input text-titlecolor placeholder-gray-400 focus:ring-4 focus:ring-brcolor/10 shadow-sm hover:shadow-md hover:bg-white/80"
                 placeholder="用户名"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -57,7 +56,7 @@ export function RegisterContent() {
                 type="email"
                 autoComplete="email"
                 required
-                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200/60 bg-white/50 backdrop-blur-sm text-titlecolor placeholder-gray-400 focus:border-brcolor focus:bg-white focus:ring-4 focus:ring-brcolor/10 outline-none transition-all duration-300 shadow-sm hover:shadow-md hover:bg-white/80"
+                className="w-full pl-12 pr-4 py-3 rounded-xl glass-input text-titlecolor placeholder-gray-400 focus:ring-4 focus:ring-brcolor/10 shadow-sm hover:shadow-md hover:bg-white/80"
                 placeholder="邮箱地址"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -73,7 +72,7 @@ export function RegisterContent() {
                 type="password"
                 autoComplete="new-password"
                 required
-                className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200/60 bg-white/50 backdrop-blur-sm text-titlecolor placeholder-gray-400 focus:border-brcolor focus:bg-white focus:ring-4 focus:ring-brcolor/10 outline-none transition-all duration-300 shadow-sm hover:shadow-md hover:bg-white/80"
+                className="w-full pl-12 pr-4 py-3 rounded-xl glass-input text-titlecolor placeholder-gray-400 focus:ring-4 focus:ring-brcolor/10 shadow-sm hover:shadow-md hover:bg-white/80"
                 placeholder="密码"
               />
             </div>
@@ -98,7 +97,7 @@ export function RegisterContent() {
             立即登录
           </Link>
         </div>
-      </div>
+      </LiquidGlass>
     </div>
   );
 }

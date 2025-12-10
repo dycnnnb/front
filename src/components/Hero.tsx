@@ -3,119 +3,115 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Sparkles, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
+import LiquidGlass from "@/components/LiquidGlass";
 
-const slides = [
-  {
-    id: 1,
-    image: "/images/窗花_5.jpg",
-    title: "Dreamers 窗花传播平台",
-    subtitle: "传承 非遗文化 点亮 生活之美",
-    desc: "探索中国传统剪纸艺术的无限魅力，体验在线创作的乐趣，与万千爱好者共同分享您的创意与激情。",
-  },
-  {
-    id: 2,
-    image: "/images/窗花_32.jpeg",
-    title: "Dreamers 窗花传播平台",
-    subtitle: "传承 非遗文化 点亮 生活之美",
-    desc: "探索中国传统剪纸艺术的无限魅力，体验在线创作的乐趣，与万千爱好者共同分享您的创意与激情。",
-  },
-  {
-    id: 3,
-    image: "/images/窗花_18.jpg",
-    title: "Dreamers 窗花传播平台",
-    subtitle: "传承 非遗文化 点亮 生活之美",
-    desc: "探索中国传统剪纸艺术的无限魅力，体验在线创作的乐趣，与万千爱好者共同分享您的创意与激情。",
-  },
+const scrollingImages = [
+  '/images/窗花_18.jpg',
+  '/images/窗花_28.png',
+  '/images/窗花_32.jpeg',
+  '/images/窗花_33.jpg',
+  '/images/窗花_36.jpg',
+  '/images/窗花_38.jpeg',
+  '/images/窗花_41.jpg',
+  '/images/窗花_5.jpg',
+  '/images/窗花_7.jpeg'
 ];
 
 export function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [offsetY, setOffsetY] = useState(0);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(timer);
+    const handleScroll = () => setOffsetY(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-  };
+  // Slideshow logic
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % scrollingImages.length);
+    }, 5000); // Change image every 5 seconds
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  };
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section className="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {slides.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-            index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-          )}
-        >
-          {/* Background Image - Filling the screen and showing full image (stretching if necessary) */}
-          <div className="absolute inset-0">
+    <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden py-24">
+      {/* Full Screen Background Slideshow */}
+      <div className="absolute inset-0 -z-20">
+        {scrollingImages.map((src, index) => (
+          <div
+            key={src}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+              index === currentImageIndex ? "opacity-100" : "opacity-0"
+            )}
+          >
             <Image
-              src={slide.image}
-              alt={slide.title}
+              src={src}
+              alt={`Background ${index}`}
               fill
-              className="object-fill"
+              className="object-cover"
               priority={index === 0}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#052945]/40 via-transparent to-[#0F4C75]/80" />
           </div>
-          
-          <div className="relative z-20 container mx-auto px-4 h-full flex flex-col items-center justify-center text-center text-white pt-20">
-            <h2 className={cn(
-              "text-4xl md:text-6xl font-bold mb-4 transition-all duration-700 delay-300 transform text-shadow-hero",
-              index === currentSlide ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-            )}>
-              {slide.title}
-            </h2>
-            <h3 className={cn(
-              "text-2xl md:text-4xl font-bold mb-6 transition-all duration-700 delay-500 transform text-shadow-hero",
-              index === currentSlide ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-            )}>
-              {slide.subtitle}
-            </h3>
-            <p className={cn(
-              "max-w-2xl mx-auto text-lg md:text-xl text-gray-200 mb-10 transition-all duration-700 delay-700 transform text-shadow-hero",
-              index === currentSlide ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-            )}>
-              {slide.desc}
+        ))}
+      </div>
+
+      {/* Overlay for readability */}
+      <div className="absolute inset-0 -z-10 bg-white/40 backdrop-blur-[2px]"></div>
+
+      {/* Main Content Jumbotron */}
+      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center justify-center text-center">
+        <div className="animate-fade-in-up max-w-6xl w-full mb-16">
+          <LiquidGlass
+            displacementScale={100}
+            blurAmount={1}
+            saturation={180}
+            cornerRadius={32}
+            padding=""
+            className="p-8 md:p-14 shadow-2xl border border-white/60"
+          >
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-smiley text-titlecolor tracking-wider mb-12 drop-shadow-sm">
+              <span className="text-brcolor inline-block">Dreamers</span> 窗花集
+            </h1>
+            
+            <p className="text-xl md:text-3xl text-paracolor font-light tracking-widest mb-12 font-barlow">
+              传承 · 非遗 · 创新 · 生活
             </p>
-            <div className={cn(
-              "flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-900 transform",
-              index === currentSlide ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-            )}>
-              <Link href="/gallery" className="px-8 py-3 rounded-full bg-transparent border-2 border-white text-white font-medium text-lg hover:bg-white hover:text-titlecolor transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
-                浏览作品
+            
+            <p className="text-lg md:text-xl text-paracolor/90 max-w-3xl mx-auto mb-16 leading-relaxed font-medium">
+              探索中国传统剪纸艺术的无限魅力，体验无需纸剪的数字化创作乐趣。
+              <br className="hidden md:block" />
+              在这里，每一个灵感都能绽放成独特的艺术之花，与万千爱好者共同分享您的创意与激情。
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
+              <Link 
+                href="/editor" 
+                className="group relative px-10 py-5 bg-brcolor hover:bg-brcolor-light text-white rounded-full text-xl font-bold transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center gap-2 overflow-hidden"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  <Palette className="w-6 h-6" />
+                  立即创作
+                </span>
               </Link>
-              <Link href="/editor" className="px-8 py-3 rounded-full bg-brcolor text-white font-medium text-lg hover:bg-white hover:text-brcolor transition-all duration-300 transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-2">
-                开始创作 <ArrowRight size={20} />
+              
+              <Link 
+                href="/gallery" 
+                className="group px-10 py-5 bg-white/60 hover:bg-white/80 backdrop-blur-md border border-white/50 text-titlecolor rounded-full text-xl font-bold transition-all duration-300 flex items-center gap-2 hover:-translate-y-1 shadow-lg"
+              >
+                <Sparkles className="w-6 h-6 text-yellow-600" />
+                浏览作品
+                <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-          </div>
+          </LiquidGlass>
         </div>
-      ))}
-
-      <button 
-        onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/10 text-white hover:bg-white/30 transition-colors hidden md:block"
-      >
-        <ChevronLeft size={32} />
-      </button>
-      <button 
-        onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/10 text-white hover:bg-white/30 transition-colors hidden md:block"
-      >
-        <ChevronRight size={32} />
-      </button>
+      </div>
     </section>
   );
 }

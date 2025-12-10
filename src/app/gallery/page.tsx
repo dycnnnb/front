@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <div className="pt-20 min-h-screen">
-      <div className="py-16 mb-10 relative overflow-hidden bg-sectionbg/50 backdrop-blur-sm">
+      <div className="py-16 mb-10 relative overflow-hidden">
         <div className="container mx-auto px-4 text-center relative z-10 animate-fade-in">
           <h1 className="text-4xl md:text-5xl font-foxi font-bold text-titlecolor mb-4">作品画廊</h1>
           <p className="text-paracolor text-lg max-w-2xl mx-auto delay-100 animate-fade-in">

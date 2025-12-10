@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Search, Heart, Download, User, X } from "lucide-react";
 import { allWorks } from "@/lib/mockData";
+import { DownloadButton } from "@/components/DownloadButton";
+import { LiquidGlass } from "@/components/LiquidGlass";
 
 export function GalleryContent() {
   const searchParams = useSearchParams();
@@ -78,7 +80,7 @@ export function GalleryContent() {
       {filteredWorks.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredWorks.map((work) => (
-            <div key={work.id} className="bg-white/80 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-all duration-300 animate-fade-in border border-white/20 hover:-translate-y-1">
+            <LiquidGlass key={work.id} padding="0" cornerRadius={12} className="group hover:-translate-y-1 transition-all duration-300">
               <div 
                 className="relative overflow-hidden h-64 cursor-pointer"
                 onClick={() => setSelectedImage(work.image)}
@@ -115,15 +117,13 @@ export function GalleryContent() {
                   {work.desc}
                 </p>
                 
-                <button className="w-full py-2 border border-brcolor text-brcolor rounded-xl font-medium hover:bg-brcolor hover:text-white transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md active:scale-95">
-                  <Download size={16} /> 下载资源
-                </button>
+                <DownloadButton />
               </div>
-            </div>
+            </LiquidGlass>
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 bg-white/50 backdrop-blur-sm rounded-xl animate-fade-in border border-white/20">
+        <LiquidGlass className="text-center py-20 rounded-xl animate-fade-in" cornerRadius={12}>
           <div className="inline-block p-6 bg-white/80 rounded-full shadow-sm mb-4">
             <Search size={48} className="text-gray-300" />
           </div>
@@ -137,7 +137,7 @@ export function GalleryContent() {
           >
             查看所有作品
           </button>
-        </div>
+        </LiquidGlass>
       )}
     </div>
   );

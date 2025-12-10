@@ -38,10 +38,11 @@ const features = [
 
 export function Feature() {
   return (
-    <section className="py-20 bg-sectionbg/80 backdrop-blur-sm">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16 animate-fade-in">
-          <div className="flex justify-center mb-4">
+        <div className="glass-card rounded-3xl p-8 md:p-12">
+          <div className="text-center mb-16 animate-fade-in">
+            <div className="flex justify-center mb-4">
             <Star className="text-brcolor w-10 h-10" />
           </div>
           <h2 className="text-3xl md:text-4xl font-foxi font-bold text-titlecolor mb-4">
@@ -57,7 +58,7 @@ export function Feature() {
             <Link
               href={feature.link}
               key={feature.id}
-              className="bg-white/80 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 group block animate-fade-in border border-white/20"
+              className="glass-card rounded-xl overflow-hidden group block animate-fade-in"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="relative overflow-hidden h-48">
@@ -79,6 +80,7 @@ export function Feature() {
               </div>
             </Link>
           ))}
+        </div>
         </div>
       </div>
     </section>

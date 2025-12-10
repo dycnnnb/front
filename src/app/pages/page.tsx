@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { LiquidGlass } from "@/components/LiquidGlass";
 
 export const metadata: Metadata = {
   title: "页面导航 | 窗花集 Dreamers",
@@ -36,7 +37,7 @@ export default function PagesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {allPages.map((page, index) => (
               <Link key={index} href={page.path} className="block group">
-                <div className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border border-white/20 h-full hover:-translate-y-1">
+                <LiquidGlass className="p-8 rounded-xl h-full hover:-translate-y-1 transition-all duration-300" cornerRadius={12}>
                   <h3 className="text-2xl font-bold font-foxi text-titlecolor mb-2 group-hover:text-brcolor transition-colors">
                     {page.name}
                   </h3>
@@ -44,7 +45,7 @@ export default function PagesPage() {
                   <span className="inline-flex items-center text-brcolor font-medium gap-2 group-hover:translate-x-2 transition-transform">
                     前往页面 <ArrowRight size={16} />
                   </span>
-                </div>
+                </LiquidGlass>
               </Link>
             ))}
           </div>

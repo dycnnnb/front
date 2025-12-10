@@ -3,6 +3,7 @@ import { VideoSection } from "@/components/VideoSection";
 import { Play, Clock, Star } from "lucide-react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import LiquidGlass from "@/components/LiquidGlass";
 
 export const metadata: Metadata = {
   title: "剪纸教程 | 窗花集 Dreamers - 从入门到精通",
@@ -44,7 +45,7 @@ const tutorials = [
 export default function TutorialsPage() {
   return (
     <div className="pt-20">
-      <div className="py-16 mb-10 bg-sectionbg/50 backdrop-blur-sm">
+      <div className="py-16 mb-10">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-smiley font-bold text-titlecolor mb-4">教程中心</h1>
           <p className="text-paracolor text-lg max-w-2xl mx-auto">
@@ -60,7 +61,12 @@ export default function TutorialsPage() {
           <h2 className="text-3xl font-smiley font-bold text-titlecolor mb-10 text-center">热门课程推荐</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {tutorials.map((tutorial) => (
-              <div key={tutorial.id} className="bg-white/80 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg group cursor-pointer hover:-translate-y-2 transition-all duration-300 border border-white/20">
+              <LiquidGlass 
+                key={tutorial.id} 
+                padding="0"
+                cornerRadius={12}
+                className="group cursor-pointer hover:-translate-y-2 transition-all duration-300"
+              >
                 <div className="relative h-48">
                   <Image
                     src={tutorial.image}
@@ -73,13 +79,13 @@ export default function TutorialsPage() {
                       <Play size={20} className="ml-1" />
                     </div>
                   </div>
-                  <div className="absolute bottom-2 right-2 bg-[#052945]/80 text-white text-xs px-2 py-1 rounded-lg flex items-center gap-1 backdrop-blur-md">
+                  <div className="absolute bottom-2 right-2 bg-black/40 text-white text-xs px-2 py-1 rounded-lg flex items-center gap-1 backdrop-blur-md">
                     <Clock size={12} /> {tutorial.duration}
                   </div>
                 </div>
                 <div className="p-4">
                   <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-bold text-brcolor bg-orange-50 px-2 py-1 rounded uppercase tracking-wider">{tutorial.level}</span>
+                    <span className="text-xs font-bold text-brcolor glass px-2 py-1 rounded uppercase tracking-wider">{tutorial.level}</span>
                     <div className="flex text-yellow-400">
                       {[...Array(5)].map((_, i) => <Star key={i} size={12} fill="currentColor" />)}
                     </div>
@@ -88,7 +94,7 @@ export default function TutorialsPage() {
                     {tutorial.title}
                   </h3>
                 </div>
-              </div>
+              </LiquidGlass>
             ))}
           </div>
         </div>

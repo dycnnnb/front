@@ -8,6 +8,7 @@ import { MessageSquare, Heart, Bookmark, Share2, MoreHorizontal, ArrowLeft, Send
 import { cn } from "@/lib/utils";
 import { initialPosts } from "@/lib/mockData";
 import { Avatar } from "@/components/Avatar";
+import LiquidGlass from "@/components/LiquidGlass";
 
 export function PostDetailContent() {
   const params = useParams();
@@ -90,7 +91,7 @@ export function PostDetailContent() {
           <ArrowLeft size={20} /> 返回社区
         </button>
 
-        <div className="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg border border-white/20 overflow-hidden animate-fade-in delay-100">
+        <LiquidGlass cornerRadius={12} padding={0} className="shadow-lg border border-white/20 overflow-hidden animate-fade-in delay-100">
           {/* Post Header */}
           <div className="p-6 flex items-center justify-between border-b border-white/10">
             <div className="flex items-center gap-4">
@@ -176,10 +177,11 @@ export function PostDetailContent() {
               <Share2 size={24} />
             </button>
           </div>
-        </div>
+        </LiquidGlass>
 
         {/* Comments Section */}
-        <div className="mt-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg border border-white/20 p-6 animate-fade-in delay-200">
+        <LiquidGlass cornerRadius={12} padding={0} className="mt-6 shadow-lg border border-white/20 animate-fade-in delay-200">
+          <div className="p-6">
           <h2 className="font-bold text-titlecolor text-lg mb-6 flex items-center gap-2">
             评论 <span className="text-paracolor text-sm font-normal">({post.comments})</span>
           </h2>
@@ -238,7 +240,8 @@ export function PostDetailContent() {
               </div>
             )}
           </div>
-        </div>
+          </div>
+        </LiquidGlass>
       </div>
 
       {/* Lightbox Modal */}

@@ -40,7 +40,7 @@ const works = [
 
 export function FeaturedWorks() {
   return (
-    <section className="py-20 bg-sectionbg">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
           <div className="md:w-1/2">
@@ -55,9 +55,13 @@ export function FeaturedWorks() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in animation-delay-400">
-          {works.map((work) => (
-            <div key={work.id} className="bg-white/80 backdrop-blur-sm rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-all duration-300 border border-white/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {works.map((work, index) => (
+            <div 
+              key={work.id} 
+              className="glass-card rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-all duration-300 animate-fade-in opacity-0"
+              style={{ animationDelay: `${index * 150}ms` }}
+            >
               <div className="relative overflow-hidden h-64">
                 <Image
                   src={work.image}
@@ -72,7 +76,7 @@ export function FeaturedWorks() {
               </div>
               
               <div className="p-6">
-                <div className="flex items-center justify-between text-sm text-gray-500 mb-4 border-b border-white/20 pb-4">
+                <div className="flex items-center justify-between text-sm text-paracolor mb-4 border-b border-white/20 pb-4">
                   <span className="flex items-center gap-1"><User size={14} /> {work.author}</span>
                   <span className="flex items-center gap-1"><Heart size={14} /> {work.likes}</span>
                   <span className="flex items-center gap-1"><Download size={14} /> {work.downloads}</span>

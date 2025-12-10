@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save, Upload, User, Mail, FileText } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
+import LiquidGlass from "@/components/LiquidGlass";
 
 export function EditProfileContent() {
   const { user, updateProfile } = useAuth();
@@ -46,7 +47,7 @@ export function EditProfileContent() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6 lg:px-8 bg-gray-50/50">
+    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
         <div className="mb-6 flex items-center justify-between">
           <button 
@@ -59,7 +60,7 @@ export function EditProfileContent() {
           <h1 className="text-2xl font-bold text-titlecolor font-smiley">编辑个人资料</h1>
         </div>
 
-        <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+        <LiquidGlass cornerRadius={12} padding={0} className="overflow-hidden">
           <div className="p-8">
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Avatar Section */}
@@ -90,7 +91,7 @@ export function EditProfileContent() {
                     id="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brcolor focus:ring-4 focus:ring-brcolor/10 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-lg glass-input text-titlecolor placeholder-gray-400 focus:ring-4 focus:ring-brcolor/10 outline-none transition-all"
                     placeholder="请输入您的昵称"
                     required
                   />
@@ -106,7 +107,7 @@ export function EditProfileContent() {
                     id="email"
                     value={user.email}
                     disabled
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 text-gray-500 cursor-not-allowed"
+                    className="w-full px-4 py-3 rounded-lg glass-input text-gray-500 cursor-not-allowed opacity-60"
                   />
                 </div>
 
@@ -120,7 +121,7 @@ export function EditProfileContent() {
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                     rows={4}
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brcolor focus:ring-4 focus:ring-brcolor/10 outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-lg glass-input text-titlecolor placeholder-gray-400 focus:ring-4 focus:ring-brcolor/10 outline-none transition-all resize-none"
                     placeholder="介绍一下您自己..."
                   />
                 </div>
@@ -131,7 +132,7 @@ export function EditProfileContent() {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="px-6 py-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
+                  className="px-6 py-2.5 rounded-lg glass-card text-gray-600 hover:bg-white/40 transition-colors"
                 >
                   取消
                 </button>
@@ -148,7 +149,7 @@ export function EditProfileContent() {
               </div>
             </form>
           </div>
-        </div>
+        </LiquidGlass>
       </div>
     </div>
   );

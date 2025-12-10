@@ -94,7 +94,7 @@ export function SearchSection() {
   return (
     <section className="relative z-20 -mt-24 pb-20 px-4">
       <div className="container mx-auto">
-        <div className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl border border-white/20 p-8 max-w-6xl mx-auto transform translate-y-0 relative transition-all duration-300 hover:shadow-2xl" ref={searchRef}>
+        <div className="glass-card rounded-2xl p-8 max-w-6xl mx-auto transform translate-y-0 relative transition-all duration-300 hover:shadow-2xl" ref={searchRef}>
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSearch(keyword); }}
             className="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-20"
@@ -108,7 +108,7 @@ export function SearchSection() {
                   onChange={(e) => setKeyword(e.target.value)}
                   onFocus={() => setIsFocused(true)}
                   placeholder="搜索关键词..."
-                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200/60 bg-white/50 backdrop-blur-sm text-titlecolor-light placeholder-gray-400 focus:border-brcolor focus:bg-white focus:ring-4 focus:ring-brcolor/10 outline-none transition-all duration-300 shadow-sm hover:shadow-md hover:bg-white/80"
+                  className="w-full pl-12 pr-4 py-3 rounded-xl glass-input text-titlecolor-light placeholder-gray-400 focus:ring-4 focus:ring-brcolor/10 shadow-sm hover:shadow-md hover:bg-white/80"
                 />
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brcolor transition-colors" size={18} />
               </div>

@@ -15,7 +15,7 @@ const brands = [
 
 export function Brand() {
   return (
-    <section className="py-20 bg-sectionbg/80 backdrop-blur-sm relative overflow-hidden animate-fade-in">
+    <section className="py-20 relative overflow-hidden animate-fade-in z-10">
       <div className="container mx-auto px-4">
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 mb-16">
           {brands.map((src, index) => (

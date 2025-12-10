@@ -7,7 +7,7 @@ import { Facebook, Twitter, Linkedin, PinIcon as Pinterest, Send } from "lucide-
 
 export function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-[#052945] to-[#0F4C75] text-white relative">
+    <footer className="bg-black/50 backdrop-blur-lg border-t border-white/10 text-white relative z-10">
       {/* Top Footer Area */}
       <div className="border-b border-white/10">
         <div className="container mx-auto px-4 py-12">

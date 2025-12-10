@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export function GallerySection() {
   return (
-    <section className="py-20 bg-white/80 backdrop-blur-sm">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
           {/* Item 1: Large Left */}

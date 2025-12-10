@@ -12,9 +12,9 @@ const counters = [
 
 export function CounterSection() {
   return (
-    <section className="py-20 bg-white/80 backdrop-blur-sm">
+    <section className="py-20 relative z-10">
       <div className="container mx-auto px-4">
-        <div className="border border-white/20 bg-white/50 backdrop-blur-sm rounded-xl p-10 shadow-lg animate-fade-in">
+        <div className="glass-card rounded-xl p-10 shadow-lg animate-fade-in">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {counters.map((counter, index) => (
               <Link 
