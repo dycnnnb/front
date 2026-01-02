@@ -1,0 +1,11 @@
+{
+  "index.html": {
+    "file": "assets/main-JU6cflM-.js",
+    "name": "main",
+    "src": "index.html",
+    "isEntry": true,
+    "css": [
+      "assets/main-E0mAvmQQ.css"
+    ]
+  }
+}
